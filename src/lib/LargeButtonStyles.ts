@@ -64,4 +64,4 @@ const secondaryDanger = (theme: Theme): LargeButtonStyle => ({
 
 export type { LargeButtonStyle }
 
-export { primary, primaryDisabled, primaryDanger, secondary, secondaryDisabled, secondaryDanger }
+export { primary, primaryDanger, primaryDisabled, secondary, secondaryDanger, secondaryDisabled }
