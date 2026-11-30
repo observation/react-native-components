@@ -3,10 +3,10 @@ import { Dimensions, GestureResponderEvent, Text, View } from 'react-native'
 
 import RenderHtml, {
   CustomRendererProps,
+  defaultSystemFonts,
   MixedStyleDeclaration,
   RenderHTMLProps,
   TBlock,
-  defaultSystemFonts,
 } from '@native-html/render'
 
 import ContentImage from './ContentImage'

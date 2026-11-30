@@ -6,7 +6,7 @@ import { fireEvent, render } from '@testing-library/react-native'
 
 import SnackbarReporterContext, { SnackbarReporter } from '../../lib/SnackbarReporterContext'
 import { mockNavigationContext } from '../../lib/TestUtils'
-import { ThemeProvider, createTheme, defaultTheme } from '../../theme'
+import { createTheme, defaultTheme, ThemeProvider } from '../../theme'
 import BottomActionBar from '../BottomActionBar'
 
 describe('BottomActionBar', () => {

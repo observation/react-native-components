@@ -7,6 +7,7 @@ import tsParser from '@typescript-eslint/parser'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import _import from 'eslint-plugin-import'
 import observation from 'eslint-plugin-observation'
+import perfectionist from 'eslint-plugin-perfectionist'
 import prettier from 'eslint-plugin-prettier'
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -35,6 +36,7 @@ export default [
       import: _import,
       prettier,
       observation,
+      perfectionist,
     },
 
     languageOptions: {
@@ -78,12 +80,13 @@ export default [
       'prefer-destructuring': ['error'],
       'no-duplicate-imports': 'error',
 
-      'sort-imports': [
-        'error',
-        {
-          ignoreDeclarationSort: true,
-        },
-      ],
+      // Sort the specifiers within `import { … }`, `export { … }` and `export type { … }` blocks.
+      // The order of the import statements themselves is handled by `import/order` below.
+      'perfectionist/sort-named-imports': ['error', { type: 'alphabetical', ignoreCase: true }],
+      'perfectionist/sort-named-exports': ['error', { type: 'alphabetical', ignoreCase: true }],
+      // Sort re-export statements (`export … from '…'`), e.g. in the theme and styles entry points.
+      // A blank line starts a new group, so deliberate groupings (like a trailing type export) are kept.
+      'perfectionist/sort-exports': ['error', { type: 'alphabetical', ignoreCase: true, partitionByNewLine: true }],
 
       '@typescript-eslint/no-shadow': ['error'],
       '@typescript-eslint/no-explicit-any': 'off',
