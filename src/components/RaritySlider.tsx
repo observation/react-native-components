@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from 'react'
-import { StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native'
+import { StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native'
 
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
 import Animated, {

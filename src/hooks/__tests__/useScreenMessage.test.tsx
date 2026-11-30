@@ -2,7 +2,7 @@ import React from 'react'
 import { Text } from 'react-native'
 
 import { beforeEach, describe, expect, jest, test } from '@jest/globals'
-import { NavigationContainer, createNavigationContainerRef } from '@react-navigation/native'
+import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import { act, render } from '@testing-library/react-native'
 import { observer } from 'mobx-react-lite'

@@ -73,10 +73,12 @@ export {
   BackgroundImage,
   BottomActionBar,
   BottomSheetWithSearchInput,
+  BrandIcons,
   CapitalizeText,
   Checkbox,
   Chip,
   ContentImage,
+  cropImage,
   Date,
   DateFromToFilter,
   DatePicker,
@@ -87,10 +89,9 @@ export {
   FilterSelectField,
   HtmlContent,
   IconButton,
+  Icons,
   IconText,
   IconView,
-  Icons,
-  BrandIcons,
   InputField,
   InputPanel,
   ItemSeparator,
@@ -102,6 +103,7 @@ export {
   MoreInfo,
   Notification,
   NotificationPopup,
+  openUrl,
   PageIndicator,
   Panel,
   PercentageCircle,
@@ -115,7 +117,9 @@ export {
   Rarity,
   RaritySlider,
   SectionHeader,
+  setLogConfiguration,
   SingleLine,
+  snackbarAutoDismissDuration,
   SnackbarHost,
   SnackbarMessage,
   SnackbarProvider,
@@ -126,16 +130,12 @@ export {
   TextLink,
   ThemeProvider,
   Tooltip,
-  WebLink,
-  cropImage,
-  openUrl,
-  setLogConfiguration,
-  snackbarAutoDismissDuration,
   useBottomSheetBackHandler,
   useReportSnackbarInset,
   useScreenMessage,
   useShowBlurView,
   useSnackbarStore,
+  WebLink,
 }
 
 export type {
@@ -156,5 +156,5 @@ export type {
   TBlock,
   TooltipProps,
 }
-export * from './components/Icon'
 export * from './components/BrandIcon'
+export * from './components/Icon'

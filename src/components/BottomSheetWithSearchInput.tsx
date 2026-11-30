@@ -19,7 +19,7 @@ import ListItem from './ListItem'
 import useBottomSheetBackHandler from '../hooks/useBottomSheetBackHandler'
 import Log from '../lib/Log'
 import { createBottomSheetStyles } from '../styles/bottomSheet'
-import { type Theme, createInputStyles, useStyles, useTheme } from '../theme'
+import { createInputStyles, type Theme, useStyles, useTheme } from '../theme'
 import InputField from './InputField'
 import SectionHeader from './SectionHeader'
 
