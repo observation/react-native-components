@@ -15,9 +15,15 @@ type PressedContentImage = {
 
 type Props = {
   src: string
-  /** Title and description, separated by a `|`. Without it, the image is shown inline. */
+  /**
+   * Title and optional description, separated by a `|`, shown with the image.
+   * Without it, the image is shown inline at full width and can't be pressed.
+   */
   alt?: string
-  /** Called when the image is pressed, e.g. to show it in a photo gallery. Without it, the image can't be pressed. */
+  /**
+   * Called when the image is pressed, e.g. to show it in a photo gallery. Only used when `alt` is set.
+   * Without it, the image can't be pressed.
+   */
   onPress?: (image: PressedContentImage) => void
 }
 
