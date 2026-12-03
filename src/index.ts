@@ -32,7 +32,7 @@ import NotificationPopup, { NotificationPopupStaticProps } from './components/No
 import PageIndicator from './components/PageIndicator'
 import Panel from './components/Panel'
 import PercentageCircle from './components/PercentageCircle'
-import PhotoCropper from './components/PhotoCropper'
+import PhotoCropper, { CropShape } from './components/PhotoCropper'
 import PhotoDetails from './components/PhotoDetails'
 import PhotoGallery from './components/PhotoGallery'
 import PhotoGalleryFooter from './components/PhotoGalleryFooter'
@@ -123,6 +123,7 @@ export {
 export type {
   BottomActionBarProps,
   CropRegion,
+  CropShape,
   CustomRendererProps,
   HtmlContentProps,
   IconName,

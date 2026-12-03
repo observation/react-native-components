@@ -56,7 +56,10 @@ export type CircleProps = {
   mask: 'circle'
 }
 
-type Props = BaseProps & (RectangleProps | CircleProps)
+/** The shape of the crop area: a circle always has a fixed aspect ratio of 1 */
+export type CropShape = RectangleProps | CircleProps
+
+type Props = BaseProps & CropShape
 
 const PhotoCropper = ({
   uri,
