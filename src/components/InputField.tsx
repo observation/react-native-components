@@ -4,7 +4,7 @@ import { Platform, StyleProp, StyleSheet, Text, TextInput, TextInputProps, View,
 import { Icon } from './Icon'
 import IconText from './IconText'
 import { layout, rounded } from '../styles'
-import { Theme, createInputStyles, useStyles, useTheme } from '../theme'
+import { createInputStyles, Theme, useStyles, useTheme } from '../theme'
 
 type TextInputRef = React.ComponentRef<typeof TextInput>
 
