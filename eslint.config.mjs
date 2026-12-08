@@ -80,12 +80,8 @@ export default [
       'prefer-destructuring': ['error'],
       'no-duplicate-imports': 'error',
 
-      // Sort the specifiers within `import { … }`, `export { … }` and `export type { … }` blocks.
-      // The order of the import statements themselves is handled by `import/order` below.
       'perfectionist/sort-named-imports': ['error', { type: 'alphabetical', ignoreCase: true }],
       'perfectionist/sort-named-exports': ['error', { type: 'alphabetical', ignoreCase: true }],
-      // Sort re-export statements (`export … from '…'`), e.g. in the theme and styles entry points.
-      // A blank line starts a new group, so deliberate groupings (like a trailing type export) are kept.
       'perfectionist/sort-exports': ['error', { type: 'alphabetical', ignoreCase: true, partitionByNewLine: true }],
 
       '@typescript-eslint/no-shadow': ['error'],
