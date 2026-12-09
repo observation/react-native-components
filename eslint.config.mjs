@@ -64,6 +64,7 @@ export default [
           ignoreList: ['createStyles', 'createTextStyles'],
         },
       ],
+      'observation/no-slow-absence-check-in-waitfor': 'error',
 
       'react-native/no-unused-styles': 'error',
       'react-native/no-inline-styles': 'off',
