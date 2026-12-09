@@ -57,6 +57,7 @@ import useReportSnackbarInset from './hooks/useReportSnackbarInset'
 import useScreenMessage, { ScreenMessage } from './hooks/useScreenMessage'
 import useShowBlurView from './hooks/useShowBlurView'
 import BrandIcons from './lib/BrandIcons'
+import cleanCache from './lib/cleanCache'
 import cropImage from './lib/cropImage'
 import Icons, { IconName } from './lib/Icons'
 import { setLogConfiguration } from './lib/Log'
@@ -77,6 +78,7 @@ export {
   CapitalizeText,
   Checkbox,
   Chip,
+  cleanCache,
   ContentImage,
   cropImage,
   Date,
