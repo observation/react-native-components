@@ -1,3 +1,5 @@
+import { Platform } from 'react-native'
+
 import FileSystem from 'react-native-fs'
 import RNPhotoManipulator, { FlipMode, RotationMode } from 'react-native-photo-manipulator'
 
@@ -79,21 +81,101 @@ const cropImage = (uri: string, cropRegion: CropRegion, outputDir: string): Prom
   const { originX, originY, width, height, rotation } = cropRegion
   const rotationMode = getRotationMode(rotation)
 
-  const intermediateFiles: string[] = []
+  let intermediateFiles: string[] = []
   const track = (intermediateUri: string) => {
     Log.debug('cropImage:track', intermediateUri)
     intermediateFiles.push(intermediateUri)
     return intermediateUri
   }
+  const untrack = (intermediateUri: string) => {
+    Log.debug('cropImage:untrack', intermediateUri)
+    intermediateFiles = intermediateFiles.filter((trackedUri) => trackedUri !== intermediateUri)
+  }
 
   // Rotating also applies the EXIF orientation
   return (
-    rotationMode ? RNPhotoManipulator.rotateImage(uri, rotationMode).then(track) : removeExifOrientation(uri, track)
+    (rotationMode ? RNPhotoManipulator.rotateImage(uri, rotationMode).then(track) : removeExifOrientation(uri, track))
+      .then((newUri) => RNPhotoManipulator.crop(newUri, { x: originX, y: originY, width, height }))
+      .then(track)
+      // The cropped image is tracked until it's moved, so it's also deleted when moving fails
+      .then((croppedUri) =>
+        moveToDirectory(croppedUri, outputDir).then((movedUri) => {
+          untrack(croppedUri)
+          return movedUri
+        }),
+      )
+      .then((movedUri) => ({ uri: movedUri, width, height }))
+      .finally(() => deleteFiles(intermediateFiles))
   )
-    .then((newUri) => RNPhotoManipulator.crop(newUri, { x: originX, y: originY, width, height }))
-    .then((croppedUri) => moveToDirectory(croppedUri, outputDir))
-    .then((movedUri) => ({ uri: movedUri, width, height }))
-    .finally(() => deleteFiles(intermediateFiles))
+}
+
+const UUID = '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}'
+
+/**
+ * Names of the temporary files react-native-photo-manipulator writes on iOS: a UUID with an extension. Also matches the
+ * `-scaled` copies that apps wrote next to a crop. Any extension or none is matched, so a new image format isn't missed.
+ * Update this pattern when react-native-photo-manipulator changes its naming, or is replaced.
+ */
+const iosPattern = new RegExp(`^${UUID}(-scaled)?(\\.\\w+)?$`, 'i')
+
+/**
+ * Names of the temporary files react-native-photo-manipulator writes on Android. Update this pattern when
+ * react-native-photo-manipulator changes its naming, or is replaced.
+ */
+const androidPattern = /^RNPM_/
+
+/**
+ * Deletes the files directly in the given directory whose name matches the pattern. Subdirectories are left alone.
+ *
+ * A directory that isn't available is skipped. Failing to read the directory or to delete a file is unexpected, and
+ * logged as an error.
+ */
+const cleanDirectory = (directory: string | null, pattern: RegExp): Promise<void> => {
+  Log.debug('cropImage:cleanDirectory', directory)
+
+  if (!directory) {
+    return Promise.resolve()
+  }
+
+  return FileSystem.readDir(directory)
+    .then((items) =>
+      Promise.all(
+        items
+          .filter((item) => item.isFile() && pattern.test(item.name))
+          .map((item) =>
+            FileSystem.unlink(item.path).catch((error) =>
+              Log.error('cropImage:cleanDirectory delete failed', item.path, error),
+            ),
+          ),
+      ),
+    )
+    .then((files) => Log.debug('cropImage:cleanDirectory done', directory, files.length))
+    .catch((error) => Log.error('cropImage:cleanDirectory read failed', directory, error))
+}
+
+/**
+ * Deletes the temporary files react-native-photo-manipulator left behind in the cache directories, for example when
+ * `cropImage` was interrupted. Call it when no image is being cropped, e.g. at startup.
+ *
+ * The cache directories are shared with other libraries, so only files recognized by their name are deleted, and
+ * subdirectories are left alone.
+ *
+ * @returns A promise that resolves when done. Errors are logged, not passed on.
+ */
+export const cleanCropCache = (): Promise<void> => {
+  Log.debug('cropImage:cleanCropCache')
+
+  if (Platform.OS === 'ios') {
+    return cleanDirectory(FileSystem.CachesDirectoryPath, iosPattern)
+  }
+
+  // react-native-photo-manipulator writes to the external or the internal cache directory, whichever has more free
+  // space. FileSystem.ExternalCachesDirectoryPath is `null` on a device without external storage, although
+  // react-native-fs types it as a string.
+  return Promise.all([
+    cleanDirectory(FileSystem.ExternalCachesDirectoryPath, androidPattern),
+    cleanDirectory(FileSystem.CachesDirectoryPath, androidPattern),
+  ]).then(() => undefined)
 }
 
 export default cropImage

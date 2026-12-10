@@ -2,7 +2,7 @@ import { Platform } from 'react-native'
 
 import FileSystem, { type ReadDirItem } from 'react-native-fs'
 
-import cleanCache from '../cleanCache'
+import { cleanCropCache } from '../cropImage'
 import Log from '../Log'
 
 const file = (directory: string, name: string) =>
@@ -14,14 +14,17 @@ const directory = (parent: string, name: string) =>
 const mockDirectories = (contents: Record<string, ReadDirItem[]>) =>
   jest.mocked(FileSystem.readDir).mockImplementation((path) => Promise.resolve(contents[path] ?? []))
 
-/** react-native-fs has no external cache directory without external storage, but types it as always present */
-const setExternalCachesDirectoryPath = (path: string | undefined) => {
-  ;(FileSystem as { ExternalCachesDirectoryPath?: string }).ExternalCachesDirectoryPath = path
+/**
+ * Sets the external cache directory, or `null` for a device without external storage.
+ * The cast is needed because react-native-fs types the directory as always present.
+ */
+const setExternalCachesDirectoryPath = (path: string | null) => {
+  ;(FileSystem as { ExternalCachesDirectoryPath: string | null }).ExternalCachesDirectoryPath = path
 }
 
 const deletedPaths = () => jest.mocked(FileSystem.unlink).mock.calls.map(([path]) => path)
 
-describe('cleanCache', () => {
+describe('cleanCropCache', () => {
   const originalOS = Platform.OS
   const originalExternalCachesDirectoryPath = FileSystem.ExternalCachesDirectoryPath
 
@@ -53,7 +56,7 @@ describe('cleanCache', () => {
       })
 
       // WHEN
-      await cleanCache()
+      await cleanCropCache()
 
       // THEN
       expect(deletedPaths().sort()).toEqual([
@@ -79,7 +82,7 @@ describe('cleanCache', () => {
       })
 
       // WHEN
-      await cleanCache()
+      await cleanCropCache()
 
       // THEN
       expect(FileSystem.readDir).toHaveBeenCalledTimes(1)
@@ -107,7 +110,7 @@ describe('cleanCache', () => {
       })
 
       // WHEN
-      await cleanCache()
+      await cleanCropCache()
 
       // THEN
       expect(deletedPaths().sort()).toEqual([
@@ -129,7 +132,7 @@ describe('cleanCache', () => {
       })
 
       // WHEN
-      await cleanCache()
+      await cleanCropCache()
 
       // THEN
       expect(FileSystem.unlink).not.toHaveBeenCalled()
@@ -144,11 +147,11 @@ describe('cleanCache', () => {
 
     test('Without external storage, only the internal cache directory is cleaned', async () => {
       // GIVEN
-      setExternalCachesDirectoryPath(undefined)
+      setExternalCachesDirectoryPath(null)
       mockDirectories({ [FileSystem.CachesDirectoryPath]: [file(FileSystem.CachesDirectoryPath, 'RNPM_1.jpg')] })
 
       // WHEN
-      await cleanCache()
+      await cleanCropCache()
 
       // THEN
       expect(FileSystem.readDir).toHaveBeenCalledTimes(1)
@@ -168,12 +171,12 @@ describe('cleanCache', () => {
         )
 
       // WHEN
-      await cleanCache()
+      await cleanCropCache()
 
       // THEN
       expect(deletedPaths()).toEqual([`${FileSystem.CachesDirectoryPath}/RNPM_1.jpg`])
       expect(Log.error).toHaveBeenCalledWith(
-        'cleanCache:cleanDirectory read failed',
+        'cropImage:cleanDirectory read failed',
         FileSystem.ExternalCachesDirectoryPath,
         error,
       )
@@ -187,13 +190,13 @@ describe('cleanCache', () => {
       jest.mocked(FileSystem.unlink).mockRejectedValueOnce(error)
 
       // WHEN
-      const result = cleanCache()
+      const result = cleanCropCache()
 
       // THEN
       await expect(result).resolves.toBeUndefined()
       expect(deletedPaths().sort()).toEqual([`${externalCaches}/RNPM_1.jpg`, `${externalCaches}/RNPM_2.jpg`])
       expect(Log.error).toHaveBeenCalledWith(
-        'cleanCache:cleanDirectory delete failed',
+        'cropImage:cleanDirectory delete failed',
         `${externalCaches}/RNPM_1.jpg`,
         error,
       )

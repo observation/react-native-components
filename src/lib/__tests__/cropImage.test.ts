@@ -108,6 +108,20 @@ describe('cropImage', () => {
       expect(FileSystem.moveFile).not.toHaveBeenCalled()
     })
 
+    test('When moving fails, the cropped photo is deleted as well', async () => {
+      // GIVEN
+      jest.mocked(FileSystem.moveFile).mockRejectedValueOnce(new Error('Move failed'))
+
+      // WHEN
+      const result = cropImage(uri, { ...region, rotation: 90 }, outputDir)
+
+      // THEN
+      await expect(result).rejects.toThrow('Move failed')
+      expect(FileSystem.unlink).toHaveBeenCalledTimes(2)
+      expect(FileSystem.unlink).toHaveBeenCalledWith('/path/to/rotated-photo.jpg')
+      expect(FileSystem.unlink).toHaveBeenCalledWith('/path/to/cropped-photo.jpg')
+    })
+
     test('When the second flip fails, the first flipped photo is still deleted', async () => {
       // GIVEN
       jest
