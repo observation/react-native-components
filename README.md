@@ -61,7 +61,8 @@ UI components:
 
 non-UI components:
 
-- `cropImage (+ CropRegion, ImageFile)`: Rotates and crops a photo to the region selected in `PhotoCropper`
+- `cleanCropCache`: Deletes the temporary files `cropImage` left behind in the cache directories; call it at startup
+- `cropImage (+ CropRegion, ImageFile)`: Rotates and crops a photo to the region selected in `PhotoCropper`, and moves it to the given directory
 - `Log.setLogConfiguration`: A function to change the logging of the component library
 - `ModalReporter`: Reports a modal screen as open while it is focused, so the snackbar is suppressed
 - `openUrl`: Opens URLs
