@@ -55,11 +55,11 @@ const moveToDirectory = (uri: string, directory: string) => {
 }
 
 /** Deletes the given files. A file that can't be deleted is logged as an error, without failing the crop. */
-const deleteFiles = (uris: string[]) => {
-  Log.debug('cropImage:deleteFiles', uris.length)
+const deleteFiles = (uris: Set<string>) => {
+  Log.debug('cropImage:deleteFiles', uris.size)
 
   return Promise.all(
-    uris.map((uri) =>
+    Array.from(uris).map((uri) =>
       FileSystem.unlink(toPath(uri)).catch((error) => Log.error('cropImage:deleteFiles failed', uri, error)),
     ),
   )
@@ -81,15 +81,15 @@ const cropImage = (uri: string, cropRegion: CropRegion, outputDir: string): Prom
   const { originX, originY, width, height, rotation } = cropRegion
   const rotationMode = getRotationMode(rotation)
 
-  let intermediateFiles: string[] = []
+  const intermediateFiles = new Set<string>()
   const track = (intermediateUri: string) => {
     Log.debug('cropImage:track', intermediateUri)
-    intermediateFiles.push(intermediateUri)
+    intermediateFiles.add(intermediateUri)
     return intermediateUri
   }
   const untrack = (intermediateUri: string) => {
     Log.debug('cropImage:untrack', intermediateUri)
-    intermediateFiles = intermediateFiles.filter((trackedUri) => trackedUri !== intermediateUri)
+    intermediateFiles.delete(intermediateUri)
   }
 
   // Rotating also applies the EXIF orientation
