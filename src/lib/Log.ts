@@ -1,42 +1,42 @@
-import { configLoggerType, consoleTransport, logger, transportFunctionType } from 'react-native-logs'
+/* eslint-disable no-console, observation/no-function-without-logging */
+type LogFunction = (...args: unknown[]) => void
 
-const baseConfig = {
-  transport: consoleTransport,
-  levels: {
-    trace: 0,
-    debug: 1,
-    info: 2,
-    warn: 3,
-    error: 4,
-  },
-  printLevel: false,
-  printDate: true,
-  dateFormat: 'iso',
-  severity: 'debug',
+type Logger = {
+  trace: LogFunction
+  debug: LogFunction
+  info: LogFunction
+  warn: LogFunction
+  error: LogFunction
 }
 
-let loggerInstance = logger.createLogger(baseConfig)
+const ignore: LogFunction = () => {}
 
-const Log = {
-  debug: (...args: unknown[]) => loggerInstance.debug(...args),
-  trace: (...args: unknown[]) => loggerInstance.trace(...args),
-  info: (...args: unknown[]) => loggerInstance.info(...args),
-  warn: (...args: unknown[]) => loggerInstance.warn(...args),
-  error: (...args: unknown[]) => loggerInstance.error(...args),
+/** Used until the app supplies its own logger: only shows problems */
+const defaultLogger: Logger = {
+  trace: ignore,
+  debug: ignore,
+  info: ignore,
+  warn: (...args) => console.warn(...args),
+  error: (...args) => console.error(...args),
 }
 
-const setLogConfiguration = (
-  config: configLoggerType<transportFunctionType<object>, 'error' | 'warn' | 'info' | 'debug' | 'trace'>,
-) => {
-  Log.debug('Log:setLogConfiguration')
+let logger = defaultLogger
 
-  const newConfig = {
-    ...baseConfig,
-    ...config,
-  }
-  loggerInstance = logger.createLogger(newConfig)
+/** Set the logger of the app, which then receives all logging of this library */
+const setLogger = (appLogger: Logger) => {
+  logger = appLogger
+}
+
+/** Passes on all logging to the current logger, so it can be imported before the app has set its logger */
+const Log: Logger = {
+  trace: (...args) => logger.trace(...args),
+  debug: (...args) => logger.debug(...args),
+  info: (...args) => logger.info(...args),
+  warn: (...args) => logger.warn(...args),
+  error: (...args) => logger.error(...args),
 }
 
 export default Log
 
-export { setLogConfiguration }
+export { setLogger }
+export type { Logger }

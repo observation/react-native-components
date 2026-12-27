@@ -16,11 +16,11 @@ type Props = {
 }
 
 const PageIndicator = ({ currentPage, numberOfPages }: Props) => {
-  Log.debug('PageIndicator', currentPage, numberOfPages)
+  Log.trace('PageIndicator', currentPage, numberOfPages)
 
   const styles = useStyles(createStyles)
   const getIndicators = () => {
-    Log.debug('PageIndicator:getIndicators')
+    Log.trace('PageIndicator:getIndicators')
 
     if (numberOfPages <= 1) return []
 
@@ -30,7 +30,7 @@ const PageIndicator = ({ currentPage, numberOfPages }: Props) => {
     const hasLeftOverflowDot = hasOverflowDots && currentPage > middleDot
     const hasRightOverflowDot = hasOverflowDots && currentPage <= numberOfPages - middleDot
     const currentDot = (() => {
-      Log.debug('PageIndicator:getIndicators')
+      Log.trace('PageIndicator:getIndicators')
 
       if (hasLeftOverflowDot && hasRightOverflowDot) return middleDot - 1
       if (hasLeftOverflowDot) return maximumNumberOfDots - 1 - (numberOfPages - currentPage)

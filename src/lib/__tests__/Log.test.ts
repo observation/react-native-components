@@ -1,65 +1,59 @@
-import Log, { setLogConfiguration } from '../Log'
+import Log, { setLogger } from '../Log'
+
+const levels = ['trace', 'debug', 'info', 'warn', 'error'] as const
+
+const createLogger = () => ({
+  trace: jest.fn(),
+  debug: jest.fn(),
+  info: jest.fn(),
+  warn: jest.fn(),
+  error: jest.fn(),
+})
 
 describe('Log', () => {
-  describe('Set different transportFunction', () => {
-    test('Trace', () => {
+  describe('Without a logger of the app', () => {
+    test.each(['warn', 'error'] as const)('%s is shown in the console', (level) => {
       // GIVEN
-      const transportFunction = jest.fn()
-      setLogConfiguration({ transport: transportFunction, severity: 'trace' })
+      const consoleSpy = jest.spyOn(console, level).mockImplementation(() => {})
 
       // WHEN
-      Log.trace('Some text')
+      Log[level]('Test:log', 123)
 
       // THEN
-      expect(transportFunction).toHaveBeenCalledWith(expect.objectContaining({ rawMsg: ['Some text'] }))
+      expect(consoleSpy).toHaveBeenCalledWith('Test:log', 123)
+      consoleSpy.mockRestore()
     })
 
-    test('Debug', () => {
+    test.each(['trace', 'debug', 'info'] as const)('%s is ignored', (level) => {
       // GIVEN
-      const transportFunction = jest.fn()
-      setLogConfiguration({ transport: transportFunction })
+      const consoleSpies = (['trace', 'debug', 'info', 'log'] as const).map((method) =>
+        jest.spyOn(console, method).mockImplementation(() => {}),
+      )
 
       // WHEN
-      Log.debug('Some text')
+      Log[level]('Test:log')
 
       // THEN
-      expect(transportFunction).toHaveBeenCalledWith(expect.objectContaining({ rawMsg: ['Some text'] }))
+      consoleSpies.forEach((consoleSpy) => {
+        expect(consoleSpy).not.toHaveBeenCalled()
+        consoleSpy.mockRestore()
+      })
     })
+  })
 
-    test('Info', () => {
+  describe('With the logger of the app', () => {
+    test.each(levels)('%s is passed on with all arguments', (level) => {
       // GIVEN
-      const transportFunction = jest.fn()
-      setLogConfiguration({ transport: transportFunction })
+      const appLogger = createLogger()
+      setLogger(appLogger)
+      const error = new Error('Some error')
 
       // WHEN
-      Log.info('Some text')
+      Log[level]('Test:log', error)
 
       // THEN
-      expect(transportFunction).toHaveBeenCalledWith(expect.objectContaining({ rawMsg: ['Some text'] }))
-    })
-
-    test('Warn', () => {
-      // GIVEN
-      const transportFunction = jest.fn()
-      setLogConfiguration({ transport: transportFunction })
-
-      // WHEN
-      Log.warn('Some text')
-
-      // THEN
-      expect(transportFunction).toHaveBeenCalledWith(expect.objectContaining({ rawMsg: ['Some text'] }))
-    })
-
-    test('Error', () => {
-      // GIVEN
-      const transportFunction = jest.fn()
-      setLogConfiguration({ transport: transportFunction })
-
-      // WHEN
-      Log.error('Some text')
-
-      // THEN
-      expect(transportFunction).toHaveBeenCalledWith(expect.objectContaining({ rawMsg: ['Some text'] }))
+      levels.forEach((other) => expect(appLogger[other]).toHaveBeenCalledTimes(other === level ? 1 : 0))
+      expect(appLogger[level]).toHaveBeenCalledWith('Test:log', error)
     })
   })
 })

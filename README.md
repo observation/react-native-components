@@ -63,9 +63,9 @@ non-UI components:
 
 - `cleanCropCache`: Deletes the temporary files `cropImage` left behind in the cache directories; call it at startup
 - `cropImage (+ CropRegion, ImageFile)`: Rotates and crops a photo to the region selected in `PhotoCropper`, and moves it to the given directory
-- `Log.setLogConfiguration`: A function to change the logging of the component library
 - `ModalReporter`: Reports a modal screen as open while it is focused, so the snackbar is suppressed
 - `openUrl`: Opens URLs
+- `setLogger (+ Logger)`: Passes on the logging of this library to the app's logger; call it once, before the app is registered
 - `snackbarAutoDismissDuration`: Time in ms before a snackbar message without a close button or action is dismissed
 - `SnackbarMessage (+ SnackbarMessageParams)`: A message shown in the snackbar
 - `SnackbarProvider`: Provides the app's `SnackbarStore` through `SnackbarStoreContext` and `SnackbarReporterContext`

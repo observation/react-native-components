@@ -37,7 +37,7 @@ const margin = 40 // horizontal margin for the slider to prevent triggering gest
 const handleWidth = 24
 
 const RaritySlider = ({ rarities, onChange, value }: Props) => {
-  Log.debug('RaritySlider:render', { value })
+  Log.trace('RaritySlider:render', { value })
 
   const theme = useTheme()
   const styles = useStyles(createStyles)
