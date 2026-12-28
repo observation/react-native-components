@@ -7,5 +7,6 @@ export const openUrl = (url: string) =>
     if (supported) {
       return Linking.openURL(url)
     }
-    Log.debug('Url:openUrl does not know how to open link', url)
+    // Don't log the query string, it can contain a login token
+    Log.debug('Url:openUrl does not know how to open link', url.split('?')[0])
   })

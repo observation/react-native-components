@@ -2890,7 +2890,6 @@ __metadata:
     react-native-fast-image: ^10.11.0
     react-native-fs: ^2.20.0
     react-native-gesture-handler: ^3.4.0
-    react-native-logs: ^5.6.0
     react-native-photo-manipulator: ^1.9.2
     react-native-reanimated: 4.7.1
     react-native-safe-area-context: ^5.11.0
@@ -12054,13 +12053,6 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: dc82d54e0bf8f89208a538bb0d14e4891af6efae27ed5b7b21be683a72c38c5219ab9be1ea9bd40aa1c905d481174e649d0b71aeceaa9946e6c707f251568282
-  languageName: node
-  linkType: hard
-
-"react-native-logs@npm:^5.6.0":
-  version: 5.6.0
-  resolution: "react-native-logs@npm:5.6.0"
-  checksum: 2bddd6c308e7ad495c65bb205be97bb905cab12c0628c5af4669565704839cb4f4614e4c137df6b6d290328e33d760a3e99b40ccc67532490089f6add7524b25
   languageName: node
   linkType: hard
 

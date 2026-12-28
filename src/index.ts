@@ -59,7 +59,7 @@ import useShowBlurView from './hooks/useShowBlurView'
 import BrandIcons from './lib/BrandIcons'
 import cropImage, { cleanCropCache } from './lib/cropImage'
 import Icons, { IconName } from './lib/Icons'
-import { setLogConfiguration } from './lib/Log'
+import { Logger, setLogger } from './lib/Log'
 import SnackbarReporterContext, { SnackbarReporter } from './lib/SnackbarReporterContext'
 import SnackbarStoreContext, { useSnackbarStore } from './lib/SnackbarStoreContext'
 import { openUrl } from './lib/Url'
@@ -118,7 +118,7 @@ export {
   Rarity,
   RaritySlider,
   SectionHeader,
-  setLogConfiguration,
+  setLogger,
   SingleLine,
   snackbarAutoDismissDuration,
   SnackbarHost,
@@ -148,6 +148,7 @@ export type {
   IconName,
   ImageFile,
   LargeButtonProps,
+  Logger,
   NotificationPopupStaticProps,
   PressedContentImage,
   RenderersProps,
