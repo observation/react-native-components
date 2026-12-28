@@ -8,7 +8,7 @@ export const unsafeLayoutAnimation = (tag: string) => {
 }
 
 export const deepMerge = <T>(target: T, source: Partial<T>): T => {
-  Log.debug('Utils:deepMerge')
+  Log.trace('Utils:deepMerge')
   for (const key in source) {
     const value = source[key]
 

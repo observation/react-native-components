@@ -14,7 +14,7 @@ function useBottomSheetBackHandler(bottomSheetRef: React.RefObject<BottomSheet |
 
   useFocusEffect(
     useCallback(() => {
-      Log.debug('useBottomSheetBackHandler:focus')
+      Log.trace('useBottomSheetBackHandler:focus')
 
       const onBackPress = () => {
         Log.debug('useBottomSheetBackHandler:onBackPress')
@@ -28,7 +28,7 @@ function useBottomSheetBackHandler(bottomSheetRef: React.RefObject<BottomSheet |
       const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
       return () => {
-        Log.debug('useBottomSheetBackHandler:onBlur')
+        Log.trace('useBottomSheetBackHandler:onBlur')
 
         subscription.remove()
       }

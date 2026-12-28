@@ -13,7 +13,7 @@ type Props = {
 }
 
 const Disclose = ({ text, onPress, textStyle, containerStyle }: Props) => {
-  Log.debug('Disclose')
+  Log.trace('Disclose')
   const theme = useTheme()
   const styles = useStyles(createStyles)
 

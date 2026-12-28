@@ -24,7 +24,7 @@ const Checkbox = ({
   lineHeight,
   testID = 'pressable',
 }: Props) => {
-  Log.debug('Checkbox')
+  Log.trace('Checkbox')
 
   const theme = useTheme()
   const size = lineHeight ?? theme.margin.large

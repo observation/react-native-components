@@ -79,7 +79,7 @@ const BottomSheetWithSearchInput = ({
   )
 
   const onChange = useCallback((value: string) => {
-    Log.debug('BottomSheetWithSearchInput:onChange', value)
+    Log.trace('BottomSheetWithSearchInput:onChange', value)
     setSearchString(value)
   }, [])
 

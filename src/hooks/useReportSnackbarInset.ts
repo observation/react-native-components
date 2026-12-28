@@ -26,15 +26,15 @@ const useReportSnackbarInset = (extraHeight = 0) => {
 
     setFocused(navigation.isFocused())
     const unsubscribeFocus = navigation.addListener('focus', () => {
-      Log.debug('useReportSnackbarInset:focus')
+      Log.trace('useReportSnackbarInset:focus')
       setFocused(true)
     })
     const unsubscribeBlur = navigation.addListener('blur', () => {
-      Log.debug('useReportSnackbarInset:blur')
+      Log.trace('useReportSnackbarInset:blur')
       setFocused(false)
     })
     return () => {
-      Log.debug('useReportSnackbarInset:unsubscribe')
+      Log.trace('useReportSnackbarInset:unsubscribe')
       unsubscribeFocus()
       unsubscribeBlur()
     }
@@ -45,13 +45,13 @@ const useReportSnackbarInset = (extraHeight = 0) => {
 
     reporter.setContentInset(id, height + extraHeight)
     return () => {
-      Log.debug('useReportSnackbarInset:removeContentInset', id)
+      Log.trace('useReportSnackbarInset:removeContentInset', id)
       reporter.removeContentInset(id)
     }
   }, [reporter, focused, height, extraHeight, id])
 
   const onLayout = useCallback((event: LayoutChangeEvent) => {
-    Log.debug('useReportSnackbarInset:onLayout', event.nativeEvent.layout.height)
+    Log.trace('useReportSnackbarInset:onLayout', event.nativeEvent.layout.height)
     setHeight(event.nativeEvent.layout.height)
   }, [])
 

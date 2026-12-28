@@ -25,12 +25,12 @@ const TabBarInsetReporter = ({ children }: Props) => {
   const height = Math.max(0, tabBarHeight - insets.bottom)
 
   useEffect(() => {
-    Log.debug('TabBarInsetReporter:useEffect', { isFocused, height })
+    Log.trace('TabBarInsetReporter:useEffect', { isFocused, height })
     if (!reporter || !isFocused) return
 
     reporter.setContentInset(id, height)
     return () => {
-      Log.debug('TabBarInsetReporter:removeContentInset', id)
+      Log.trace('TabBarInsetReporter:removeContentInset', id)
       reporter.removeContentInset(id)
     }
   }, [reporter, isFocused, height, id])

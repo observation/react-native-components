@@ -19,7 +19,7 @@ type Props = {
 }
 
 const FilterSelectField = ({ testID, isActive, value, placeholder, onPress, onClear }: Props) => {
-  Log.debug('FilterSelectField:render')
+  Log.trace('FilterSelectField:render')
 
   const theme = useTheme()
   const styles = useStyles(createStyles)

@@ -35,7 +35,7 @@ type Props = {
  * This is a controlled component: the parent owns the current index.
  */
 const PhotoGallery = ({ photos, currentIndex, onIndexChange, onClose, renderFooter, onDelete, onCrop }: Props) => {
-  Log.debug('PhotoGallery')
+  Log.trace('PhotoGallery')
 
   const theme = useTheme()
   const styles = useStyles(createStyles)

@@ -68,7 +68,7 @@ class SnackbarStore implements SnackbarReporter {
   }
 
   get isInBackground() {
-    Log.debug('SnackbarStore:isInBackground')
+    Log.trace('SnackbarStore:isInBackground')
     return this.appState === 'background'
   }
 
@@ -83,7 +83,7 @@ class SnackbarStore implements SnackbarReporter {
 
   /** Whether a modal screen is open, in which case the snackbar is suppressed until it is closed */
   get modalOpen() {
-    Log.debug('SnackbarStore:modalOpen')
+    Log.trace('SnackbarStore:modalOpen')
     return this.openModals.size > 0
   }
 
@@ -99,7 +99,7 @@ class SnackbarStore implements SnackbarReporter {
 
   /** Total height of the UI elements at the bottom of the focused screen */
   get totalContentInset() {
-    Log.debug('SnackbarStore:totalContentInset')
+    Log.trace('SnackbarStore:totalContentInset')
     let total = 0
     this.contentInsets.forEach((height) => (total += height))
     return total

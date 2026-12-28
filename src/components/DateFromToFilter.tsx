@@ -26,7 +26,7 @@ const DateFromToFilter = ({
   onPressFrom,
   onPressTo,
 }: Props) => {
-  Log.debug('DateFromToFilter:render')
+  Log.trace('DateFromToFilter:render')
 
   const theme = useTheme()
   const styles = useStyles(createStyles)

@@ -12,7 +12,7 @@ type FilterOptionProps = {
 }
 
 const FilterOption = ({ title, active = false, onPress }: FilterOptionProps) => {
-  Log.debug('FilterOption:render')
+  Log.trace('FilterOption:render')
 
   const theme = useTheme()
   const styles = useStyles(createStyles)
