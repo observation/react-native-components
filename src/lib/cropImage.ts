@@ -8,7 +8,7 @@ import type CropRegion from '../data/CropRegion'
 import type ImageFile from '../data/ImageFile'
 
 const getRotationMode = (rotation: number) => {
-  Log.debug('cropImage:getRotationMode', rotation)
+  Log.trace('cropImage:getRotationMode', rotation)
 
   switch (rotation) {
     case 90:
@@ -22,7 +22,7 @@ const getRotationMode = (rotation: number) => {
 
 /** Returns the local path of a file uri, as react-native-fs expects */
 const toPath = (uri: string) => {
-  Log.debug('cropImage:toPath', uri)
+  Log.trace('cropImage:toPath', uri)
 
   return decodeURI(uri.replace(/^file:\/\//, ''))
 }
@@ -83,12 +83,12 @@ const cropImage = (uri: string, cropRegion: CropRegion, outputDir: string): Prom
 
   const intermediateFiles = new Set<string>()
   const track = (intermediateUri: string) => {
-    Log.debug('cropImage:track', intermediateUri)
+    Log.trace('cropImage:track', intermediateUri)
     intermediateFiles.add(intermediateUri)
     return intermediateUri
   }
   const untrack = (intermediateUri: string) => {
-    Log.debug('cropImage:untrack', intermediateUri)
+    Log.trace('cropImage:untrack', intermediateUri)
     intermediateFiles.delete(intermediateUri)
   }
 

@@ -17,7 +17,7 @@ type Props = {
 }
 
 const PercentageCircle = ({ percentage, color, size = 48, thickness = 6, testID }: Props) => {
-  Log.debug('PercentageCircle', percentage)
+  Log.trace('PercentageCircle', percentage)
 
   const theme = useTheme()
   const styles = useStyles(createStyles)

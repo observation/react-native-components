@@ -39,7 +39,7 @@ const useScreenMessage = (message: ScreenMessage | undefined) => {
 
   useFocusEffect(
     useCallback(() => {
-      Log.debug('useScreenMessage:focus', text)
+      Log.trace('useScreenMessage:focus', text)
       if (!text || text === dismissedText || isInBackground) return
 
       const { closable, action } = messageRef.current ?? {}
@@ -58,7 +58,7 @@ const useScreenMessage = (message: ScreenMessage | undefined) => {
       })
 
       return () => {
-        Log.debug('useScreenMessage:blur', text)
+        Log.trace('useScreenMessage:blur', text)
         snackbarStore.hide(shownMessage)
       }
     }, [dismissedText, isInBackground, snackbarStore, text]),

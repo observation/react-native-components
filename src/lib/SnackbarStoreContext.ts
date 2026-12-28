@@ -7,7 +7,7 @@ import SnackbarStore from '../stores/SnackbarStore'
 const SnackbarStoreContext = createContext<SnackbarStore | undefined>(undefined)
 
 const useSnackbarStore = () => {
-  Log.debug('SnackbarStoreContext:useSnackbarStore')
+  Log.trace('SnackbarStoreContext:useSnackbarStore')
   const snackbarStore = useContext(SnackbarStoreContext)
   if (!snackbarStore) throw new Error('useSnackbarStore must be used within a SnackbarStoreContext provider')
   return snackbarStore

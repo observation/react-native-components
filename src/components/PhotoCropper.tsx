@@ -71,7 +71,7 @@ const PhotoCropper = ({
   onCancel,
   onConfirm,
 }: Props) => {
-  Log.debug('PhotoCropper')
+  Log.trace('PhotoCropper')
 
   const theme = useTheme()
   const styles = useStyles(createStyles)
@@ -154,7 +154,7 @@ const PhotoCropper = ({
   }
 
   const checkForPinchOrPanChanges = () => {
-    Log.debug('PhotoCropper:checkForPinchOrPanChanges')
+    Log.trace('PhotoCropper:checkForPinchOrPanChanges')
 
     const cropZoomState = cropZoomRef.current?.getState()
     if (cropZoomState === undefined) return

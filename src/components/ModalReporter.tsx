@@ -19,12 +19,12 @@ const ModalReporter = ({ children }: Props) => {
   const id = useId()
 
   useEffect(() => {
-    Log.debug('ModalReporter:useEffect', { isFocused })
+    Log.trace('ModalReporter:useEffect', { isFocused })
     if (!reporter || !isFocused) return
 
     reporter.addOpenModal(id)
     return () => {
-      Log.debug('ModalReporter:removeOpenModal', id)
+      Log.trace('ModalReporter:removeOpenModal', id)
       reporter.removeOpenModal(id)
     }
   }, [reporter, isFocused, id])

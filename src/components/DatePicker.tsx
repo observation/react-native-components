@@ -32,7 +32,7 @@ const DatePicker = ({
   labelsShortWeekdays,
   labelsMonths,
 }: Props) => {
-  Log.debug('DatePicker:render')
+  Log.trace('DatePicker:render')
 
   const theme = useTheme()
   const styles = useStyles(createStyles)
