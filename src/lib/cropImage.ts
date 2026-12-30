@@ -31,11 +31,19 @@ const toPath = (uri: string) => {
  * Removes the EXIF orientation by applying it to the pixels, as the cropper doesn't support it.
  * Flipping twice gives the same image, without the orientation.
  *
+ * On iOS the image is returned as it is: it must already be upright, and flipping it twice can crash the app.
+ * Android can do the same once Observation normalizes all picked photos, see
+ * https://github.com/observation/app/issues/1496.
+ *
  * @param uri - The uri of the image
  * @param track - Called with the uri of each file that is written, to delete it afterwards
  */
 const removeExifOrientation = (uri: string, track: (uri: string) => string) => {
   Log.debug('cropImage:removeExifOrientation')
+
+  if (Platform.OS === 'ios') {
+    return Promise.resolve(uri)
+  }
 
   return RNPhotoManipulator.flipImage(uri, FlipMode.Vertical)
     .then(track)
@@ -70,7 +78,8 @@ const deleteFiles = (uris: Set<string>) => {
  * The cropped image is moved to `outputDir`, and the files of the steps in between are
  * deleted, also when cropping fails. The original image is left as it is.
  *
- * @param uri - The uri of the image to crop
+ * @param uri - The uri of the image to crop. On iOS the image must be upright (without EXIF orientation), otherwise the
+ * wrong area is cropped.
  * @param cropRegion - The region of the (rotated) image to crop to
  * @param outputDir - The directory where the cropped image is moved to. It is created if it doesn't exist.
  * @returns A promise that resolves to the uri and size of the cropped image
