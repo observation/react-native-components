@@ -1,3 +1,5 @@
+import { Platform } from 'react-native'
+
 import FileSystem from 'react-native-fs'
 import RNPhotoManipulator, { FlipMode, RotationMode } from 'react-native-photo-manipulator'
 
@@ -9,12 +11,33 @@ const region = { originX: 10, originY: 20, width: 300, height: 400 }
 const outputDir = '/output'
 
 describe('cropImage', () => {
+  const originalOS = Platform.OS
+
   beforeEach(() => {
     jest.clearAllMocks()
   })
 
-  test('Without rotation, the EXIF orientation is removed before cropping', async () => {
+  afterEach(() => {
+    Platform.OS = originalOS
+  })
+
+  test('Without rotation on iOS, the photo is cropped without flipping it', async () => {
     // GIVEN
+    Platform.OS = 'ios'
+
+    // WHEN
+    const croppedImage = await cropImage(uri, { ...region, rotation: 0 }, outputDir)
+
+    // THEN
+    expect(RNPhotoManipulator.flipImage).not.toHaveBeenCalled()
+    expect(RNPhotoManipulator.rotateImage).not.toHaveBeenCalled()
+    expect(RNPhotoManipulator.crop).toHaveBeenCalledWith(uri, { x: 10, y: 20, width: 300, height: 400 })
+    expect(croppedImage).toEqual({ uri: 'file:///output/cropped-photo.jpg', width: 300, height: 400 })
+  })
+
+  test('Without rotation on Android, the EXIF orientation is removed before cropping', async () => {
+    // GIVEN
+    Platform.OS = 'android'
     jest
       .mocked(RNPhotoManipulator.flipImage)
       .mockResolvedValueOnce('file:///cache/flipped-once.jpg')
@@ -70,8 +93,20 @@ describe('cropImage', () => {
       expect(croppedImage.uri).toBe('file:///documents/scratch/cropped-photo.jpg')
     })
 
-    test('Without rotation, both flipped photos are deleted, but not the original photo', async () => {
+    test('Without rotation on iOS, the original photo is not deleted', async () => {
       // GIVEN
+      Platform.OS = 'ios'
+
+      // WHEN
+      await cropImage(uri, { ...region, rotation: 0 }, outputDir)
+
+      // THEN
+      expect(FileSystem.unlink).not.toHaveBeenCalled()
+    })
+
+    test('Without rotation on Android, both flipped photos are deleted, but not the original photo', async () => {
+      // GIVEN
+      Platform.OS = 'android'
       jest
         .mocked(RNPhotoManipulator.flipImage)
         .mockResolvedValueOnce('file:///cache/flipped-once.jpg')
@@ -122,8 +157,9 @@ describe('cropImage', () => {
       expect(FileSystem.unlink).toHaveBeenCalledWith('/path/to/cropped-photo.jpg')
     })
 
-    test('When the second flip fails, the first flipped photo is still deleted', async () => {
+    test('When the second flip fails on Android, the first flipped photo is still deleted', async () => {
       // GIVEN
+      Platform.OS = 'android'
       jest
         .mocked(RNPhotoManipulator.flipImage)
         .mockResolvedValueOnce('file:///cache/flipped-once.jpg')

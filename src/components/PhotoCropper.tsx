@@ -21,7 +21,7 @@ type AspectRatioPreset = 'original' | '4:3' | '3:2' | 'square'
 type Orientation = 'landscape' | 'portrait'
 
 export type BaseProps = {
-  /** Uri of the photo to crop */
+  /** Uri of the photo to crop. On iOS the photo must be upright (without EXIF orientation), as `cropImage` requires. */
   uri: string
   /** Size of the photo in pixels, with the EXIF orientation applied */
   resolution: Size
